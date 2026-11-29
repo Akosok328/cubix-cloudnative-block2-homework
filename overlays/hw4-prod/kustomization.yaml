@@ -1,0 +1,7 @@
+namespace: hw4-prod
+resources:
+  - ../../base
+  - frontapp-ingress.yaml
+patches:
+  - path: patch-replicacount-backapp.yaml
+  - path: patch-replicacount-frontapp.yaml
