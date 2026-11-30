@@ -1,0 +1,56 @@
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl delete deployment frontapp -n hw4-test
+deployment.apps "frontapp" deleted from hw4-test namespace
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl apply -k overlays/hw4-test
+service/backapp unchanged
+service/frontapp unchanged
+deployment.apps/backapp unchanged
+deployment.apps/frontapp created
+ingress.networking.k8s.io/frontapp unchanged
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl delete deployment frontapp -n hw4-dev
+deployment.apps "frontapp" deleted from hw4-dev namespace
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl apply -k overlays/hw4-dev
+service/backapp unchanged
+service/frontapp unchanged
+deployment.apps/backapp unchanged
+deployment.apps/frontapp created
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl delete deployment frontapp -n hw4-prod
+deployment.apps "frontapp" deleted from hw4-prod namespace
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl apply -k overlays/hw4-prod
+service/backapp unchanged
+service/frontapp unchanged
+deployment.apps/backapp unchanged
+deployment.apps/frontapp created
+ingress.networking.k8s.io/frontapp unchanged
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl get deployments -A
+NAMESPACE            NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+hw4-dev              backapp                    1/1     1            1           21h
+hw4-dev              frontapp                   1/1     1            1           35s
+hw4-prod             backapp                    2/2     2            2           21h
+hw4-prod             frontapp                   2/2     2            2           25s
+hw4-test             backapp                    1/1     1            1           21h
+hw4-test             frontapp                   1/1     1            1           47s
+ingress-nginx        nginx-ingress-controller   1/1     1            1           9d
+kube-system          coredns                    2/2     2            2           9d
+local-path-storage   local-path-provisioner     1/1     1            1           9d
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl get pods -n hw4-test --show-labels
+NAME                        READY   STATUS    RESTARTS        AGE   LABELS
+backapp-f4f67bd8f-5wnbd     1/1     Running   1 (2m57s ago)   21h   homework=backapp,pod-template-hash=f4f67bd8f,training=block4
+frontapp-656b69bdcb-dp2kl   1/1     Running   0               81s   homework=frontapp,pod-template-hash=656b69bdcb,training=block4
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl get pods -n hw4-dev --show-labels
+NAME                        READY   STATUS    RESTARTS        AGE   LABELS
+backapp-f4f67bd8f-v6j87     1/1     Running   1 (2m57s ago)   21h   homework=backapp,pod-template-hash=f4f67bd8f,training=block4
+frontapp-656b69bdcb-qvlf6   1/1     Running   0               69s   homework=frontapp,pod-template-hash=656b69bdcb,training=block4
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework> kubectl get pods -n hw4-prod --show-labels
+NAME                        READY   STATUS    RESTARTS       AGE   LABELS
+backapp-f4f67bd8f-4gsqd     1/1     Running   1 (3m3s ago)   21h   homework=backapp,pod-template-hash=f4f67bd8f,training=block4
+backapp-f4f67bd8f-5bgtn     1/1     Running   1 (3m3s ago)   21h   homework=backapp,pod-template-hash=f4f67bd8f,training=block4
+frontapp-656b69bdcb-grw5q   1/1     Running   0              65s   homework=frontapp,pod-template-hash=656b69bdcb,training=block4
+frontapp-656b69bdcb-h5jlg   1/1     Running   0              65s   homework=frontapp,pod-template-hash=656b69bdcb,training=block4
+
+PS D:\Work\CubixDevopsRepo\cubix-cloudnative-block2-homework>

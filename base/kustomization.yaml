@@ -1,8 +1,6 @@
 labels:
 - includeSelectors: true
   pairs:
-    homework: frontapp
-    homework: backapp
     training: block4
 resources:
 - backapp-deployment.yaml
