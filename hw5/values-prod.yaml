@@ -1,0 +1,11 @@
+backapp:
+  deployment:
+    replicaCount: 2
+
+frontapp:
+  deployment:
+    replicaCount: 2
+  ingress:
+    enabled: true
+    host: application.cubix.localhost
+    path: /frontapp

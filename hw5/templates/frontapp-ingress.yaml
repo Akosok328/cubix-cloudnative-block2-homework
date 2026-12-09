@@ -1,0 +1,22 @@
+{{- if .Values.frontapp.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.frontapp.ingress.name }}
+  labels:
+    homework: {{ .Values.frontapp.ingress.labels.homework }}
+    training: {{ .Values.frontapp.ingress.labels.training }}
+spec:
+  ingressClassName: {{ .Values.frontapp.ingress.className }}
+  rules:
+    - host: {{ .Values.frontapp.ingress.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.frontapp.ingress.path }}
+            pathType: {{ .Values.frontapp.ingress.pathType }}
+            backend:
+              service:
+                name: {{ .Values.frontapp.ingress.service.name }}
+                port:
+                  number: {{ .Values.frontapp.ingress.service.port }}
+{{- end }}

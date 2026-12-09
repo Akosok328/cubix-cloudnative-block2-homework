@@ -1,0 +1,65 @@
+backapp:
+  deployment:
+    name: backapp
+    replicaCount: 1
+    labels:
+      homework: backapp
+      training: block5
+    image:
+      repository: quay.io/drsylent/cubix/block3/homework-backapp
+      tag: springboot4
+    container:
+      name: backapp
+      port: 8080
+    env:
+      appDefaultMessage: "backapp"
+      javaOpts: "-Dspring.main.banner-mode=off"
+  service:
+    name: backapp
+    labels:
+      homework: backapp
+      training: block5
+    type: ClusterIP  
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+
+frontapp:
+  deployment:
+    name: frontapp
+    replicaCount: 1
+    labels:
+      homework: frontapp
+      training: block5
+    image:
+      repository: quay.io/drsylent/cubix/block3/homework-frontapp
+      tag: springboot4
+    container:
+      name: frontapp
+      port: 8080
+    env:
+      appDefaultMessage: "frontapp"
+      javaOpts: ""
+      backUrl: "http://backapp:8080"
+  service:
+    name: frontapp
+    labels:
+      homework: frontapp
+      training: block5
+    type: ClusterIP
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  ingress:
+    name: frontapp
+    enabled: true
+    labels:
+      homework: frontapp
+      training: block5
+    className: nginx
+    host: localhost
+    path: /
+    pathType: Prefix
+    service:
+      name: frontapp
+      port: 8080

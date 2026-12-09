@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.backapp.deployment.name }}
+  labels:
+    homework: {{ .Values.backapp.deployment.labels.homework }}
+    training: {{ .Values.backapp.deployment.labels.training }}
+spec:
+  replicas: {{ .Values.backapp.deployment.replicaCount }}
+  selector:
+    matchLabels:
+      homework: {{ .Values.backapp.deployment.labels.homework }}
+      training: {{ .Values.backapp.deployment.labels.training }}
+  template:
+    metadata:
+      labels:
+        homework: {{ .Values.backapp.deployment.labels.homework }}
+        training: {{ .Values.backapp.deployment.labels.training }}
+    spec:
+      containers:
+        - name: {{ .Values.backapp.deployment.container.name }}
+          image: "{{ .Values.backapp.deployment.image.repository }}:{{ .Values.backapp.deployment.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.backapp.deployment.container.port }}
+          env:
+            - name: APP_DEFAULT_MESSAGE
+              value: {{ .Values.backapp.deployment.env.appDefaultMessage | quote }}
+            - name: JAVA_OPTS
+              value: {{ .Values.backapp.deployment.env.javaOpts | quote }}

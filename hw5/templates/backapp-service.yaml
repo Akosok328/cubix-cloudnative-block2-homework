@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.backapp.service.name }}
+  labels:
+    homework: {{ .Values.backapp.service.labels.homework }}
+    training: {{ .Values.backapp.service.labels.training }}
+spec:
+  type: {{ .Values.backapp.service.type }}
+  selector:
+    homework: {{ .Values.backapp.service.labels.homework }}
+    training: {{ .Values.backapp.service.labels.training }}
+  ports:
+    - protocol: {{ .Values.backapp.service.protocol }}
+      port: {{ .Values.backapp.service.port }}
+      targetPort: {{ .Values.backapp.service.targetPort }}
