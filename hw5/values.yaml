@@ -12,11 +12,9 @@ backapp:
     container:
       name: backapp
       port: 8080
-    env:
-      - name: APP_DEFAULT_MESSAGE
-        value: "backapp"
-      - name: JAVA_OPTS
-        value: "-Dspring.main.banner-mode=off"
+    defaultMessage: "backapp"
+    javaOpts: ""
+    extraEnv:
       - name: CUBIX_HOMEWORK
         value: "hw5-backapp"
   service:
@@ -40,11 +38,9 @@ frontapp:
     container:
       name: frontapp
       port: 8080
-    env:
-      - name: APP_DEFAULT_MESSAGE
-        value: "frontapp"
-      - name: JAVA_OPTS
-        value: ""
+    defaultMessage: "frontapp"
+    javaOpts: "-Dspring.main.banner-mode=off"
+    extraEnv:
       - name: BACK_URL
         value: "http://backapp:8080"
       - name: CUBIX_HOMEWORK

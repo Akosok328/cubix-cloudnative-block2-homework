@@ -24,7 +24,11 @@ spec:
           ports:
             - containerPort: {{ .Values.frontapp.deployment.container.port }}
           env:
-            {{- range .Values.frontapp.deployment.env }}
+            - name: APP_DEFAULT_MESSAGE
+              value: {{ .Values.frontapp.deployment.defaultMessage | quote }}
+            - name: JAVA_OPTS
+              value: {{ .Values.frontapp.deployment.javaOpts | quote }}
+            {{- range .Values.frontapp.deployment.extraEnv }}
             - name: {{ .name }}
               value: {{ .value | quote }}
             {{- end }}
