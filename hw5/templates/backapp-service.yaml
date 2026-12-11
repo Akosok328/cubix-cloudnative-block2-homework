@@ -3,10 +3,11 @@ kind: Service
 metadata:
   name: {{ .Values.backapp.service.name }}
   labels:
+    {{- include "tutorial.labels" . | nindent 4 }}
     homework: {{ .Values.backapp.service.labels.homework }}
     training: {{ .Values.backapp.service.labels.training }}
 spec:
-  type: {{ .Values.backapp.service.type }}
+  type: ClusterIP
   selector:
     homework: {{ .Values.backapp.service.labels.homework }}
     training: {{ .Values.backapp.service.labels.training }}

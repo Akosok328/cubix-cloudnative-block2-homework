@@ -3,10 +3,11 @@ kind: Service
 metadata:
   name: {{ .Values.frontapp.service.name }}
   labels:
+    {{- include "tutorial.labels" . | nindent 4 }}
     homework: {{ .Values.frontapp.service.labels.homework }}
     training: {{ .Values.frontapp.service.labels.training }}
 spec:
-  type: {{ .Values.frontapp.service.type }}
+  type: ClusterIP
   selector:
     homework: {{ .Values.frontapp.service.labels.homework }}
     training: {{ .Values.frontapp.service.labels.training }}

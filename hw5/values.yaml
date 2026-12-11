@@ -1,7 +1,8 @@
+replicaCount: 1
+
 backapp:
   deployment:
     name: backapp
-    replicaCount: 1
     labels:
       homework: backapp
       training: block5
@@ -12,14 +13,17 @@ backapp:
       name: backapp
       port: 8080
     env:
-      appDefaultMessage: "backapp"
-      javaOpts: "-Dspring.main.banner-mode=off"
+      - name: APP_DEFAULT_MESSAGE
+        value: "backapp"
+      - name: JAVA_OPTS
+        value: "-Dspring.main.banner-mode=off"
+      - name: CUBIX_HOMEWORK
+        value: "hw5-backapp"
   service:
     name: backapp
     labels:
       homework: backapp
       training: block5
-    type: ClusterIP  
     port: 8080
     targetPort: 8080
     protocol: TCP
@@ -27,7 +31,6 @@ backapp:
 frontapp:
   deployment:
     name: frontapp
-    replicaCount: 1
     labels:
       homework: frontapp
       training: block5
@@ -38,15 +41,19 @@ frontapp:
       name: frontapp
       port: 8080
     env:
-      appDefaultMessage: "frontapp"
-      javaOpts: ""
-      backUrl: "http://backapp:8080"
+      - name: APP_DEFAULT_MESSAGE
+        value: "frontapp"
+      - name: JAVA_OPTS
+        value: ""
+      - name: BACK_URL
+        value: "http://backapp:8080"
+      - name: CUBIX_HOMEWORK
+        value: "hw5-frontapp"
   service:
     name: frontapp
     labels:
       homework: frontapp
       training: block5
-    type: ClusterIP
     port: 8080
     targetPort: 8080
     protocol: TCP

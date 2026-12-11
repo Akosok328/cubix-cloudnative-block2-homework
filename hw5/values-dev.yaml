@@ -1,9 +1,5 @@
-backapp:
-  deployment:
-    replicaCount: 1
+replicaCount: 1
 
 frontapp:
-  deployment:
-    replicaCount: 1
   ingress:
     enabled: false

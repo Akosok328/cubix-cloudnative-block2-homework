@@ -3,10 +3,11 @@ kind: Deployment
 metadata:
   name: {{ .Values.frontapp.deployment.name }}
   labels:
+    {{- include "tutorial.labels" . | nindent 4 }}
     homework: {{ .Values.frontapp.deployment.labels.homework }}
     training: {{ .Values.frontapp.deployment.labels.training }}
 spec:
-  replicas: {{ .Values.frontapp.deployment.replicaCount }}
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       homework: {{ .Values.frontapp.deployment.labels.homework }}
@@ -23,9 +24,7 @@ spec:
           ports:
             - containerPort: {{ .Values.frontapp.deployment.container.port }}
           env:
-            - name: APP_DEFAULT_MESSAGE
-              value: {{ .Values.frontapp.deployment.env.appDefaultMessage | quote }}
-            - name: JAVA_OPTS
-              value: {{ .Values.frontapp.deployment.env.javaOpts | quote }}
-            - name: BACK_URL
-              value: {{ .Values.frontapp.deployment.env.backUrl | quote }}
+            {{- range .Values.frontapp.deployment.env }}
+            - name: {{ .name }}
+              value: {{ .value | quote }}
+            {{- end }}
