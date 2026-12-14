@@ -41,8 +41,6 @@ frontapp:
     defaultMessage: "frontapp"
     javaOpts: "-Dspring.main.banner-mode=off"
     extraEnv:
-      - name: BACK_URL
-        value: "http://backapp:8080"
       - name: CUBIX_HOMEWORK
         value: "hw5-frontapp"
   service:
