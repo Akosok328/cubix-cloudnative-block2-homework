@@ -29,7 +29,7 @@ spec:
             - name: JAVA_OPTS
               value: {{ .Values.frontapp.deployment.javaOpts | quote }}
             - name: BACK_URL
-              value: "http://backapp:8080"
+              value: "http://{{ .Values.backapp.deployment.name }}:8080"
             {{- range .Values.frontapp.deployment.extraEnv }}
             - name: {{ .name }}
               value: {{ .value | quote }}
